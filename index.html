@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2ff">
+    <meta name="description" content="Temukan, baca, dan simpan novel favoritmu di Literasi Kita.">
+    <title>Literasi Kita — Temukan cerita favoritmu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-backdrop" aria-hidden="true">
+          <svg viewBox="0 0 220 900" preserveAspectRatio="xMidYMid slice">
+            <g fill="#6545d2">
+              <path d="M18 478V324c0-83 41-139 92-139s92 56 92 139v154H18Z" opacity=".055"/>
+              <path d="M42 478V329c0-60 29-101 68-101s68 41 68 101v149H42Z" opacity=".055"/>
+              <path d="M18 613c30-19 60-19 92 0v65c-31-16-62-15-92 5v-70Z" opacity=".11"/>
+              <path d="M110 613c30-19 60-19 92 0v70c-31-20-62-21-92-5v-65Z" opacity=".14"/>
+              <path d="M110 613v70" fill="none" stroke="#6545d2" stroke-width="5" opacity=".1"/>
+              <path d="M35 632c22-8 43-8 64 1m-60 17c20-7 40-7 59 1m27-18c20-8 40-8 60 0m-59 17c19-7 39-7 59 1" fill="none" stroke="#6545d2" stroke-linecap="round" stroke-width="3" opacity=".09"/>
+              <path d="m43 534 5 15 16 5-16 5-5 16-5-16-15-5 15-5 5-15Zm135 35 4 11 11 4-11 4-4 11-4-11-11-4 11-4 4-11Z" opacity=".16"/>
+              <circle cx="87" cy="585" r="4" opacity=".18"/>
+              <circle cx="187" cy="503" r="3" opacity=".16"/>
+            </g>
+          </svg>
+        </div>
+        <a class="brand" href="#" data-page="home" aria-label="Literasi Kita, Beranda">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 120 76" fill="none">
+              <defs>
+                <linearGradient id="novel-portal" x1="31" y1="18" x2="87" y2="68" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#B8A7FF"/>
+                  <stop offset="1" stop-color="#6545D2"/>
+                </linearGradient>
+              </defs>
+              <path d="M22 66V40a38 38 0 0 1 76 0v26H22Z" fill="#EEE8FF"/>
+              <path d="M33 66V40a27 27 0 0 1 54 0v26H33Z" fill="url(#novel-portal)"/>
+              <path d="M22 66V40a38 38 0 0 1 76 0v26" stroke="#6545D2" stroke-width="3" stroke-linecap="round"/>
+              <path d="M33 66V40a27 27 0 0 1 54 0v26" stroke="#D8CEFF" stroke-width="2" stroke-linecap="round"/>
+              <path d="M60 67c-7-8 9-11 2-19-6-7 5-11 1-17-2-3-4-5-3-9" stroke="#FFE09A" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="m60 8 2.4 7.3 7.6 2.4-7.6 2.4L60 28l-2.4-7.9-7.6-2.4 7.6-2.4L60 8Z" fill="#FFC56E"/>
+              <circle cx="40" cy="33" r="2" fill="#FFF8E8"/>
+              <circle cx="78" cy="49" r="1.7" fill="#FFF8E8"/>
+              <path d="m13 34 1.4 4.1 4.1 1.4-4.1 1.4-1.4 4.1-1.4-4.1-4.1-1.4 4.1-1.4L13 34Zm94 10 1.2 3.4 3.4 1.2-3.4 1.2-1.2 3.4-1.2-3.4-3.4-1.2 3.4-1.2 1.2-3.4Z" fill="#E9B958"/>
+            </svg>
+          </span>
+          <span class="brand-name">Literasi <b>Kita</b></span>
+        </a>
+
+        <nav class="side-nav" aria-label="Navigasi utama">
+          <button class="nav-link active" data-page="home">
+            <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg><span>Beranda</span>
+          </button>
+          <button class="nav-link" data-page="catalog">
+            <svg viewBox="0 0 24 24"><path d="M12 7v14M12 7C9 4.5 6 4 3 5v14c3-1 6-.5 9 2m0-14c3-2.5 6-3 9-2v14c-3-1-6-.5-9 2"/></svg><span>Katalog Novel</span>
+          </button>
+          <button class="nav-link" data-page="shelf">
+            <svg viewBox="0 0 24 24"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z"/></svg><span>Rak Saya</span><span class="nav-count" id="shelf-count">0</span>
+          </button>
+          <button class="nav-link" data-page="history">
+            <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8m0-5v5h5m4-1v5l3 2"/></svg><span>Riwayat</span>
+          </button>
+          <button class="nav-link" data-page="add">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Tambah Novel</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-note">
+          <p>Buka buku, buka dunia.<br>Setiap halaman membawa harapan.</p>
+          <span class="note-swoosh" aria-hidden="true"></span>
+        </div>
+        <button class="mobile-close" id="mobile-close" aria-label="Tutup menu">×</button>
+      </aside>
+
+      <main class="main-content">
+        <div class="dashboard-backdrop" aria-hidden="true">
+          <svg viewBox="0 0 1440 1100" preserveAspectRatio="xMidYMid slice">
+            <g fill="#6545d2">
+              <path d="M1120 34h210v320c0 104-47 169-105 214-58-45-105-110-105-214V34Z" opacity=".12"/>
+              <path d="M1162 77h126v260c0 64-27 110-63 143-36-33-63-79-63-143V77Z" opacity=".12"/>
+              <path d="M742 809c115-70 236-74 357-10v187c-119-54-237-51-357 18V809Z" opacity=".2"/>
+              <path d="M1099 799c121-64 243-60 365 10v195c-124-69-244-72-365-18V799Z" opacity=".23"/>
+              <path d="M1099 799v205" fill="none" stroke="#6545d2" stroke-width="14" opacity=".15"/>
+              <path d="M825 850c77-33 153-39 231-17m-226 58c74-31 147-37 221-17m87-22c79-22 158-16 237 17m-236 25c75-27 150-21 225 17" fill="none" stroke="#6545d2" stroke-linecap="round" stroke-width="9" opacity=".13"/>
+              <path d="m940 556 12 35 37 12-37 12-12 37-12-37-37-12 37-12 12-35Zm347 142 8 24 25 8-25 8-8 25-8-25-25-8 25-8 8-24Z" opacity=".2"/>
+              <circle cx="1002" cy="694" r="8" opacity=".22"/>
+              <circle cx="1374" cy="582" r="6" opacity=".2"/>
+            </g>
+          </svg>
+        </div>
+        <header class="topbar">
+          <button class="menu-toggle" id="menu-toggle" aria-label="Buka menu">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+            <input id="search-input" type="search" placeholder="Cari judul novel..." autocomplete="off" aria-label="Cari judul atau penulis novel">
+            <kbd>⌘ K</kbd>
+          </label>
+          <div class="profile-area" id="profile-area">
+            <button class="profile-button" id="profile-button" aria-label="Profil pembaca" aria-expanded="false" aria-controls="profile-popover">
+              <span class="profile-greeting"><span>Selamat datang,</span><strong id="profile-name-display">Pembaca!</strong></span>
+              <span class="profile-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.3"/><path d="M5.5 20c.5-3.5 2.8-5.3 6.5-5.3s6 1.8 6.5 5.3"/></svg></span>
+              <svg class="chevron" viewBox="0 0 20 20"><path d="m5 7 5 5 5-5"/></svg>
+            </button>
+            <div class="profile-popover" id="profile-popover" role="region" aria-label="Profil pembaca">
+              <strong id="profile-popover-title">Hai, Pembaca!</strong>
+              <small>Selamat datang kembali di Literasi Kita.</small>
+              <button class="profile-edit" id="edit-profile" type="button">Atur profil <span>→</span></button>
+            </div>
+          </div>
+        </header>
+
+        <section class="page-section active" id="home-page">
+          <section class="hero">
+            <div class="hero-copy">
+              <span class="eyebrow"><span class="eyebrow-dot"></span> SETIAP HALAMAN MEMBUKA CAKRAWALA</span>
+              <h1>Literasi <span>Kita</span></h1>
+              <p>Buka halaman, temukan dunia baru.<br class="desktop-break"> Baca kapan saja, di mana saja.</p>
+              <button class="primary-button" data-page="catalog">
+                <svg viewBox="0 0 24 24"><path d="M12 7v14M12 7C9 4.5 6 4 3 5v14c3-1 6-.5 9 2m0-14c3-2.5 6-3 9-2v14c-3-1-6-.5-9 2"/></svg>
+                Jelajahi Sekarang <span>→</span>
+              </button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <span class="hero-orb orb-large"></span><span class="hero-orb orb-small"></span>
+              <svg class="hero-book-art" viewBox="0 0 620 430" fill="none">
+                <path d="M198 37c54-33 136-36 199-6 55 26 88 71 106 124-48-20-100-14-149 2-59-38-128-43-203-8 9-45 21-84 47-112Z" fill="#fff" fill-opacity=".12"/>
+                <path d="m318 39 5 15 15 5-15 5-5 15-5-15-15-5 15-5 5-15Z" fill="#F8C96F"/>
+                <path d="m454 88 3 9 9 3-9 3-3 9-3-9-9-3 9-3 3-9ZM205 107l2 7 7 2-7 2-2 7-2-7-7-2 7-2 2-7Z" fill="#fff" fill-opacity=".9"/>
+                <path d="M139 211c77-17 154-15 230 7l117 45c12 5 11 15-2 19l-209 48c-12 3-25 2-36-3l-113-53c-12-6-9-15 4-18l9-45Z" fill="#382276"/>
+                <path d="M145 218c69-14 144-12 216 9l112 40-208 48-119-54Z" fill="#FAE8D7"/>
+                <path d="M145 218c69-14 144-12 216 9l112 40-208 48-119-54Z" stroke="#fff" stroke-opacity=".8" stroke-width="3"/>
+                <path d="M144 218c67-16 128-7 178 23v74c-50-31-111-39-178-22v-75Z" fill="#FFF9F1"/>
+                <path d="M322 241c47-32 99-39 157-22v73c-59-17-110-10-157 23v-74Z" fill="#F8EEE5"/>
+                <path d="M322 241v74" stroke="#6650B8" stroke-width="6" stroke-linecap="round"/>
+                <g stroke="#DBBFC1" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M166 233c43-9 86-4 128 15m-127-1c43-9 85-4 127 15m51-14c39-21 77-26 116-17m-115 32c38-21 76-26 115-17"/></g>
+                <path d="M91 286c73-20 144-16 211 12l106 40-216 46c-12 3-25 2-36-3L66 325c-12-6-9-15 4-18l21-21Z" fill="#5234B5"/>
+                <path d="M88 298c67-18 135-13 198 12l102 36-198 42-109-50Z" fill="#FFF7EE"/>
+                <path d="M286 310v77" stroke="#654AC1" stroke-width="6"/>
+                <path d="M66 325c70-18 143-13 220 14" stroke="#C9B6F7" stroke-width="3"/>
+                <path d="M477 217c19-20 33-43 42-70m-40 50c-24-12-41-29-53-52m62 44c19-7 36-20 50-39" stroke="#5540B0" stroke-width="5" stroke-linecap="round"/>
+                <path d="M518 147c-2-19 8-33 26-40 4 20-5 34-26 40Zm-92-2c-17-11-22-27-15-46 19 9 24 24 15 46Zm119 7c14-16 31-20 50-10-11 18-27 21-50 10Z" fill="#7561D2"/>
+                <path d="M119 210c-17-16-29-35-36-58m37 43c22-8 37-21 48-41m-52 28c-17-2-32-11-45-27" stroke="#6551C0" stroke-width="4" stroke-linecap="round"/>
+                <path d="M82 153c-1-18-11-30-29-36-3 19 7 31 29 36Zm39 43c17-8 23-22 19-40-18 7-25 20-19 40Zm-54-29c-15-11-30-11-45 0 13 14 28 14 45 0Z" fill="#8270DE"/>
+              </svg>
+            </div>
+            <span class="hero-blob blob-left" aria-hidden="true"></span>
+          </section>
+
+          <section class="content-block">
+            <div class="section-heading">
+              <div><span class="heading-accent"></span><div><h2>Rekomendasi Novel</h2><p class="section-caption">Cerita pilihan yang mungkin kamu suka</p></div></div>
+              <button class="text-link" data-page="catalog">Lihat Semua <span>→</span></button>
+            </div>
+            <div class="book-grid" id="recommendation-grid" aria-live="polite"></div>
+          </section>
+
+          <section class="content-block category-block">
+            <div class="section-heading">
+              <div><span class="heading-accent"></span><div><h2>Jelajahi Kategori</h2><p class="section-caption">Pilih suasana cerita favoritmu</p></div></div>
+            </div>
+            <div class="category-grid" id="category-grid"></div>
+          </section>
+
+          <section class="content-block popular-block">
+            <div class="section-heading">
+              <div><span class="heading-accent"></span><div><h2>Paling Banyak Dibaca</h2><p class="section-caption">Temukan cerita yang sedang ramai dibaca</p></div></div>
+              <button class="text-link" data-page="catalog">Jelajahi katalog <span>→</span></button>
+            </div>
+            <div class="book-grid compact-grid" id="popular-grid" aria-live="polite"></div>
+          </section>
+          <footer class="footer">Dibuat dengan <span>♥</span> untuk para pecinta cerita <span class="footer-dot">·</span> Literasi Kita</footer>
+        </section>
+
+        <section class="page-section inner-page" id="catalog-page">
+          <div class="page-title-row">
+            <div><span class="eyebrow">PERPUSTAKAAN DIGITAL</span><h1>Jelajahi <span>Novel</span></h1><p>Temukan cerita baru dari berbagai genre.</p></div>
+            <label class="sort-select">Urutkan
+              <select id="sort-select" aria-label="Urutkan novel"><option value="popular">Paling populer</option><option value="newest">Terbaru</option><option value="title">Judul A–Z</option></select>
+            </label>
+          </div>
+          <div class="filter-row" id="filter-row"></div>
+          <div class="catalog-summary" id="catalog-summary"></div>
+          <div class="book-grid" id="catalog-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="page-section inner-page" id="shelf-page">
+          <div class="page-title-row"><div><span class="eyebrow">KOLEKSI PRIBADIMU</span><h1>Rak <span>Saya</span></h1><p>Simpan cerita yang ingin kamu baca nanti.</p></div></div>
+          <div class="book-grid" id="shelf-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="page-section inner-page" id="history-page">
+          <div class="page-title-row"><div><span class="eyebrow">PERJALANAN MEMBACAMU</span><h1>Riwayat <span>Baca</span></h1><p>Lanjutkan cerita yang pernah kamu mulai.</p></div></div>
+          <div class="book-grid" id="history-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="page-section inner-page" id="profile-page">
+          <div class="page-title-row"><div><span class="eyebrow">PROFIL PEMBACA</span><h1>Atur <span>Profil</span></h1><p>Tambahkan nama agar sapaan di Literasi Kita terasa lebih personal.</p></div></div>
+          <form class="profile-form" id="profile-form">
+            <label for="profile-name">Nama panggilan</label>
+            <input id="profile-name" name="profileName" type="text" maxlength="40" autocomplete="given-name" placeholder="Contoh: Rani" required>
+            <small>Nama ini disimpan di browser perangkat ini dan digunakan pada sapaan profil.</small>
+            <button class="primary-button" type="submit">Simpan nama <span>→</span></button>
+          </form>
+        </section>
+
+        <section class="page-section inner-page" id="add-page">
+          <div class="page-title-row">
+            <div><span class="eyebrow">KARYA BARU</span><h1>Tambah <span>Novel</span></h1><p>Isi detail dan naskah lengkap agar pembaca bisa menikmatinya di sini.</p></div>
+          </div>
+          <form class="novel-form" id="novel-form">
+            <div class="form-grid">
+              <label>Judul novel <span>*</span><input name="title" maxlength="120" required placeholder="Contoh: Langit Setelah Hujan"></label>
+              <label>Nama penulis <span>*</span><input name="author" maxlength="100" required placeholder="Nama penulis"></label>
+              <label>Kategori <span>*</span><select name="category" id="novel-category" required></select></label>
+              <label>Gaya sampul
+                <select name="cover">
+                  <option value="sky">Langit kota</option><option value="night">Malam berbintang</option>
+                  <option value="sunset">Senja</option><option value="garden">Taman bunga</option>
+                  <option value="mystery">Misteri</option><option value="island">Pulau tropis</option>
+                  <option value="coffee">Kedai hangat</option><option value="rain">Hujan</option>
+                  <option value="dawn">Fajar</option><option value="compass">Petualangan</option>
+                  <option value="tea">Kebun teh</option><option value="classic">Kota klasik</option>
+                </select>
+              </label>
+              <label class="form-wide">Deskripsi singkat <span>*</span><textarea name="description" rows="3" maxlength="1000" required placeholder="Ceritakan gambaran novel dalam beberapa kalimat."></textarea></label>
+              <label class="form-wide">Naskah lengkap <span>*</span><textarea name="content" class="manuscript-input" rows="16" required placeholder="Tuliskan naskah lengkap novel di sini. Pisahkan paragraf dengan satu baris kosong.&#10;&#10;Untuk membuat beberapa bab, awali nama bab dengan #BAB: Judul Bab pada baris baru. Contoh:&#10;#BAB: Pertemuan&#10;Isi bab pertama...&#10;&#10;#BAB: Perjalanan&#10;Isi bab berikutnya..."></textarea><small>Gunakan <b>#BAB: Judul Bab</b> untuk membagi naskah menjadi bab. Naskah tersimpan di database lokal.</small></label>
+            </div>
+            <div class="form-actions"><span>Semua kolom bertanda * wajib diisi.</span><button class="primary-button" type="submit">Simpan novel <span>→</span></button></div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <dialog class="reader-dialog" id="reader-dialog">
+      <button class="dialog-close" id="dialog-close" aria-label="Tutup">×</button>
+      <div class="reader-cover" id="reader-cover"></div>
+      <div class="reader-content">
+        <span class="reader-category" id="reader-category"></span>
+        <h2 id="reader-title"></h2>
+        <p class="reader-byline" id="reader-byline"></p>
+        <p class="reader-description" id="reader-description"></p>
+        <div class="reader-controls" aria-label="Pengaturan membaca">
+          <label class="chapter-select-label" for="chapter-select">Pilih bab
+            <select id="chapter-select" aria-label="Pilih bab"></select>
+          </label>
+          <div class="reading-preferences">
+            <div class="font-controls" aria-label="Ukuran teks">
+              <button id="decrease-font" type="button" aria-label="Perkecil teks">A−</button>
+              <button id="increase-font" type="button" aria-label="Perbesar teks">A+</button>
+            </div>
+            <button class="theme-toggle" id="reader-theme-toggle" type="button" aria-pressed="false">Mode malam</button>
+          </div>
+        </div>
+        <div class="reading-progress" role="progressbar" aria-label="Progres membaca" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="reading-progress-fill"></span>
+        </div>
+        <div class="chapter-toolbar">
+          <button class="chapter-step" id="previous-chapter" type="button" aria-label="Bab sebelumnya">← Sebelumnya</button>
+          <span id="chapter-progress">Memuat naskah…</span>
+          <button class="chapter-step" id="next-chapter" type="button" aria-label="Bab selanjutnya">Berikutnya →</button>
+        </div>
+        <div class="chapter-heading"><span class="excerpt-label" id="chapter-reading-time"></span><h3 id="chapter-title"></h3></div>
+        <div class="chapter-body" id="chapter-body" aria-live="polite"></div>
+        <div class="reader-footer">
+          <button class="primary-button" id="continue-reading">Simpan ke Riwayat <span>→</span></button>
+          <button class="outline-button" id="download-book"><svg viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 14v3h14v-3"/></svg>Unduh naskah</button>
+        </div>
+        <p class="download-note">Naskah dapat dibaca per bab atau diunduh sebagai berkas teks.</p>
+      </div>
+    </dialog>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
