@@ -42,6 +42,9 @@ async function api(path, options = {}) {
     ...options,
     headers: { "Content-Type": "application/json", ...(options.headers || {}) },
   });
+  if (!response.headers.get("content-type")?.includes("application/json")) {
+    throw new Error(`Server mengirim respons non-JSON (HTTP ${response.status}). Periksa konfigurasi API Vercel.`);
+  }
   const result = await response.json();
   if (!response.ok) throw new Error(result.error || "Permintaan tidak berhasil.");
   return result;

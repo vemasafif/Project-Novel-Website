@@ -1,19 +1,17 @@
-<<<<<<< HEAD
 # Literasi Kita
 
-Website katalog novel dengan tampilan responsif dan database SQLite lokal.
+Website katalog novel dengan frontend statis dan API Python.
 
-## Menjalankan
+## Menjalankan secara lokal
 
 1. Pastikan Python 3 sudah terpasang.
 2. Dari folder proyek, jalankan `python server.py`.
 3. Buka `http://127.0.0.1:8000` di browser.
 
-Database `literasi_kita.db` dibuat otomatis saat server pertama kali dijalankan. Koleksi seed berisi 24 cerita pendek orisinal yang lengkap (masing-masing tiga bab) dalam enam kategori. Pembaca dapat memilih bab, mengatur ukuran teks, dan beralih ke mode malam; naskah lengkap juga dapat diunduh sebagai berkas teks.
+Database `literasi_kita.db` berisi 24 cerita dan naskah babnya. Server lokal membuat tabel yang diperlukan saat pertama kali dijalankan. Gunakan **Tambah Novel** untuk menambah novel beserta naskah; pisahkan bab dengan baris `#BAB: Judul Bab`. Nama profil disimpan di browser perangkat ini.
 
-Gunakan **Tambah Novel** di sidebar untuk menyimpan novel baru beserta naskahnya. Pisahkan bab dengan baris `#BAB: Judul Bab`; jika tidak ada penanda bab, seluruh naskah disimpan sebagai satu bab.
+## Deploy ke Vercel
 
-Klik profil di kanan atas lalu pilih **Atur profil** untuk menyimpan nama panggilan. Nama disimpan di browser perangkat ini dan digunakan pada sapaan.
-=======
-# Project-Novel-Website
->>>>>>> cd7669ae8e39521b39c410aa8bce8f2a668fcb17
+Konfigurasi `vercel.json` mengarahkan seluruh `/api/...` ke fungsi Python di `api/index.py` dan menyertakan `literasi_kita.db` ke deployment. Setelah perubahan di-push ke GitHub, deploy ulang project Vercel. Endpoint API memakai database tersebut untuk menampilkan katalog, kategori, dan isi bab novel.
+
+Database SQLite yang dibundel hanya-baca di Vercel. Karena itu, menambah novel dan menyimpan rak/riwayat tidak dapat disimpan secara persisten pada deployment ini. Fitur penulisan tersebut memerlukan database cloud persisten yang dikonfigurasi untuk Vercel.
