@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Literasi Kita
 
 Website katalog novel dengan tampilan responsif dan database SQLite lokal.
@@ -13,3 +14,6 @@ Database `literasi_kita.db` dibuat otomatis saat server pertama kali dijalankan.
 Gunakan **Tambah Novel** di sidebar untuk menyimpan novel baru beserta naskahnya. Pisahkan bab dengan baris `#BAB: Judul Bab`; jika tidak ada penanda bab, seluruh naskah disimpan sebagai satu bab.
 
 Klik profil di kanan atas lalu pilih **Atur profil** untuk menyimpan nama panggilan. Nama disimpan di browser perangkat ini dan digunakan pada sapaan.
+=======
+# Project-Novel-Website
+>>>>>>> cd7669ae8e39521b39c410aa8bce8f2a668fcb17
